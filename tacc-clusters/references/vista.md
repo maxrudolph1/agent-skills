@@ -1,63 +1,8 @@
----
-name: tacc-vista
-description: Work on TACC's Vista cluster (aarch64 Grace / Grace-Hopper nodes, hostnames login*, c6xx-*, i6xx-*). Use when choosing where to store files on Vista ($HOME, $WORK, $SCRATCH quotas), writing or submitting sbatch jobs, picking a partition (gh, gh-dev, gh-shared, gg, gb), or when sbatch "succeeds" from an idev/compute node but no job appears. Also read it before working on another TACC cluster such as Horizon, where the queues differ and must be checked first.
----
+# Vista details
 
-# TACC Vista
-
-These facts were checked on 2026-11-28 from compute node `c619-041` (an `idev` session on `gh`).
-Re-check them with the commands shown before relying on them. This is **not** the UT mll/ents A40
-cluster; for that cluster, use the [`slurm-cluster`](../slurm-cluster/SKILL.md) skill.
-
-## Other TACC clusters (Horizon, Stampede3)
-
-The partitions, limits and node types below are **Vista only**. Vista's GPU nodes are the `gh`
-(Grace-Hopper) partitions. **Horizon has different queues, and no agent has worked on it yet**, so
-nothing in this skill has been checked there. On Horizon (or any other TACC system):
-
-- Don't reuse Vista partition names (`gh`, `gh-dev`, `gg`, `gb`), limits or `-A` accounts.
-- Find out the real setup first: `hostname`, `sinfo -s`,
-  `sacctmgr -nP show qos format=name,maxwall,maxtrespu,maxjobspu,maxsubmitpu`,
-  `sacctmgr -nP show assoc user=$USER format=account,partition,qos`,
-  `scontrol show config | grep -E 'SelectType|PriorityWeight'`, and `nvidia-smi -L` on a compute node.
-- Check the quotas again (`quota -s`, `lfs quota -h -u $USER /work`, `echo $WORK $SCRATCH`).
-  `$WORK`/Stockyard may be shared across systems, but `$HOME` and `$SCRATCH` belong to each system.
-- Test whether `sbatch` works from compute nodes there instead of assuming it does or doesn't.
-  Watch for the "not available on compute nodes" notice, which comes with exit status 0.
-- Then add a Horizon section (or a `tacc-horizon` skill) to this repo with what you measured
-  and the date.
-
-## First: are you on a login node or a compute node?
-
-```bash
-hostname            # login1..loginN = login node; c6xx-yyy / i6xx-yyy = compute node
-echo $SLURM_JOB_ID  # set = you are inside a job (for example an idev session)
-```
-
-Agents on Vista usually run inside an `idev` session on a compute node. That changes what you can do.
-
-## sbatch does not work from compute nodes
-
-Running `sbatch` on a compute node **does not submit anything**. It prints
-
-```
-NOTIFICATION: sbatch not available on compute nodes. Use a login node.
-```
-
-and **exits with status 0**, so scripts that check `$?` think the submit worked. No job ID is
-printed and nothing shows up in `squeue`. The same applies to `sbatch --test-only`.
-
-- You cannot get around this by `ssh login1` from a compute node: login nodes need interactive
-  MFA (`Permission denied (keyboard-interactive)`).
-- `squeue`, `sinfo`, `scontrol show job` and `sacct` do work from compute nodes, so you can still
-  monitor jobs.
-- What to do from a compute node: write the job script (and `mkdir -p` its log directory) on a
-  shared filesystem (`$WORK` or `$SCRATCH`, never `/tmp`). Then give the user the exact command to
-  run from a login node, for example:
-  `ssh <user>@vista.tacc.utexas.edu` then `cd /work/.../repo && sbatch jobs/train.slurm`.
-  Don't report a job as submitted unless you saw `Submitted batch job <id>` and it is in `squeue`.
-- Work that fits inside the current allocation can run directly in the `idev` session (or with
-  `srun`/`ibrun` there) without a new job.
+Vista-only facts, checked on 2026-11-28 from compute node `c619-041` (an `idev` session on `gh`).
+Read [the TACC clusters skill](../SKILL.md) first for what applies to every cluster, including
+submitting from compute nodes. Re-check these facts with the commands shown before relying on them.
 
 ## Filesystems and quotas
 
@@ -136,7 +81,7 @@ python train.py --out "$SCRATCH/runs/$SLURM_JOB_ID"
 ## Getting results fast (queue wait + run time)
 
 On a busy Vista, the queue wait is usually longer than the run itself. The full playbook is in
-[the fast start guide](references/fast_start_guide.md), which includes measured scheduler settings,
+[the fast start guide](fast_start_guide.md), which includes measured scheduler settings,
 race-submit and lock scripts, chunking, LPT/dynamic packing, and a wait-time stats script. Its
 main rules:
 
