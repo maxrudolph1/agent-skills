@@ -1,6 +1,6 @@
 ---
 name: tacc-vista
-description: Work on TACC's Vista cluster (aarch64 Grace / Grace-Hopper nodes, hostnames login*, c6xx-*, i6xx-*). Use when choosing where to store files on Vista ($HOME, $WORK, $SCRATCH quotas), writing or submitting sbatch jobs, picking a partition (gh, gh-dev, gh-shared, gg, gb), or when sbatch "succeeds" from an idev/compute node but no job appears.
+description: Work on TACC's Vista cluster (aarch64 Grace / Grace-Hopper nodes, hostnames login*, c6xx-*, i6xx-*). Use when choosing where to store files on Vista ($HOME, $WORK, $SCRATCH quotas), writing or submitting sbatch jobs, picking a partition (gh, gh-dev, gh-shared, gg, gb), or when sbatch "succeeds" from an idev/compute node but no job appears. Also read it before working on another TACC cluster such as Horizon, where the queues differ and must be checked first.
 ---
 
 # TACC Vista
@@ -8,6 +8,24 @@ description: Work on TACC's Vista cluster (aarch64 Grace / Grace-Hopper nodes, h
 These facts were checked on 2026-11-28 from compute node `c619-041` (an `idev` session on `gh`).
 Re-check them with the commands shown before relying on them. This is **not** the UT mll/ents A40
 cluster; for that cluster, use the [`slurm-cluster`](../slurm-cluster/SKILL.md) skill.
+
+## Other TACC clusters (Horizon, Stampede3)
+
+The partitions, limits and node types below are **Vista only**. Vista's GPU nodes are the `gh`
+(Grace-Hopper) partitions. **Horizon has different queues, and no agent has worked on it yet**, so
+nothing in this skill has been checked there. On Horizon (or any other TACC system):
+
+- Don't reuse Vista partition names (`gh`, `gh-dev`, `gg`, `gb`), limits or `-A` accounts.
+- Find out the real setup first: `hostname`, `sinfo -s`,
+  `sacctmgr -nP show qos format=name,maxwall,maxtrespu,maxjobspu,maxsubmitpu`,
+  `sacctmgr -nP show assoc user=$USER format=account,partition,qos`,
+  `scontrol show config | grep -E 'SelectType|PriorityWeight'`, and `nvidia-smi -L` on a compute node.
+- Check the quotas again (`quota -s`, `lfs quota -h -u $USER /work`, `echo $WORK $SCRATCH`).
+  `$WORK`/Stockyard may be shared across systems, but `$HOME` and `$SCRATCH` belong to each system.
+- Test whether `sbatch` works from compute nodes there instead of assuming it does or doesn't.
+  Watch for the "not available on compute nodes" notice, which comes with exit status 0.
+- Then add a Horizon section (or a `tacc-horizon` skill) to this repo with what you measured
+  and the date.
 
 ## First: are you on a login node or a compute node?
 
