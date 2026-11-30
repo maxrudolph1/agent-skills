@@ -7,8 +7,8 @@ no access to the source repository is required.
 
 Create `docs/experiment_logbook.md` and `docs/agent_logbook.md`, each with a table
 of contents and dated, timed entries. Create persistent repository instructions
-so that future requests such as “update log books” update both documents using
-actual work and evidence. Add discoverable links from the repository README.
+so that future requests such as “update log books” record substantive agent
+work and add experiment entries only at the user’s explicit request. Add discoverable links from the repository README.
 Proceed with the documentation work without launching new experiments.
 
 ## Setup procedure
@@ -18,9 +18,10 @@ Proceed with the documentation work without launching new experiments.
 2. Preserve existing documentation. Create the two logbooks under `docs/` and
    add or merge the maintenance rules below into the root `AGENTS.md`; do not
    overwrite unrelated instructions.
-3. Backfill meaningful experiments and agent tasks supported by evidence. Group
-   related experimental runs into studies when useful, listing individual runs
-   in a table or auxiliary document. Do not equate every commit with an experiment.
+3. Backfill meaningful agent tasks supported by evidence. Add historical experiment
+   entries only when the user explicitly asks to log the work as an experiment.
+   Group related runs into studies when useful, listing individual runs in a table
+   or auxiliary document.
    If original prompts or agent identities are missing, label task entries as
    reconstructions from commits rather than claiming knowledge of agent activity.
 4. Label backfilled timestamps explicitly: author commit timestamps are recording
@@ -42,12 +43,11 @@ Proceed with the documentation work without launching new experiments.
 
 Place these rules in the repository's existing agent-instruction convention:
 
-- Interpret “update log books” and spelling variants as a request to reconcile
-  both logbooks against work since the last recorded entries. Inspect recent
-  conversation, changes, commits, and artifacts; append only new substantive work.
-- Record substantive agent tasks in the agent logbook and experiments run or
-  analyzed in the experiment logbook. Documentation-only work needs no experiment.
-  Logbook maintenance does not authorize additional experiments.
+- For “update log books” and spelling variants, inspect recent conversation,
+  changes, commits, and artifacts for substantive agent tasks to record.
+- Add an experiment entry only when the user explicitly asks to log the work
+  as an experiment. A general logbook update request is insufficient, including
+  during setup or backfill. Logbook maintenance does not authorize new runs.
 - Keep entries and their TOCs newest first. Use permanent sequential IDs, independently for
   experiments (`E001`) and tasks (`A001`). Include a stable explicit anchor for
   every entry and update the TOC when adding entries.
