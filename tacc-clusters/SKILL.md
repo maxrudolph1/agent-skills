@@ -28,6 +28,13 @@ Agents usually run inside an `idev` session on a compute node. That changes what
 
 ## 2. Submitting jobs from a compute node
 
+**User preference (Vista, Stampede3, Horizon):** when the user asks you to "launch" or "submit"
+something via `sbatch` and you're on a compute node, the user already knows you can't submit it from
+there. Don't try `sbatch`, don't try `ssh login1`, and don't explain why it won't work. Get the
+job script and log dir ready on `$WORK`/`$SCRATCH`, then give the user a short, copy-pasteable
+command to run on the login node (`cd <abs path> && sbatch <script>`, plus any `--export`/flags).
+If you're actually on a login node (`hostname` starts with `login`), just submit it.
+
 **On Vista (checked), `sbatch` does not work from compute nodes.** It prints
 
 ```
