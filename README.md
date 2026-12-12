@@ -25,3 +25,18 @@ git clone git@github.com:maxrudolph1/agent-skills.git ~/documents/agent-skills
 - `~/.agents/skills/` for Codex (checked with codex-cli 0.175) and other agents that read the shared location
 
 The links point back to this checkout, so `git pull` updates every agent on the machine. Rerun `install.sh` after adding, renaming or deleting a skill. It replaces its own links, removes links to skills that no longer exist, and never overwrites a real directory. On TACC, `$WORK` is shared across Vista, Stampede3 and Horizon, so one clone serves all three. `$HOME` belongs to each system, though, so run `install.sh` once on each cluster.
+
+## Optional terminal settings
+
+For the colored prompt and aliases, add this line near the end of `~/.bashrc` or `~/.zshrc` on each server. Adjust the path if you cloned elsewhere.
+
+```bash
+source "$HOME/documents/agent-skills/shell/terminal.sh"
+```
+
+Run the same line to try it in your current shell. You can also copy [terminal.sh](shell/terminal.sh) on its own. The file skips noninteractive shells. It shows the host, current directory and prompt symbol, with special labels for Horizon nodes. It leaves your modules and cache paths alone.
+
+- `cdc` uses `$CODE`, then `$STOCKYARD/code`, then `~/code`. Set `CODE="$HOME/documents"` before sourcing if that's where you keep projects. `cds` and `cdw` use `$SCRATCH` and `$WORK`.
+- `cs`, `cdd`, `smr` and `smc` use the current username. `tdev` expects your own `~/dev_session.sh`.
+- The nine `idev` shortcuts load only where `idev` is available. Check the partition names on that cluster. There, `gh` requests a GPU session. Use `command gh` for the GitHub CLI.
+- `cdsp` runs Claude with permission checks disabled. Use it only in an isolated environment you trust.
