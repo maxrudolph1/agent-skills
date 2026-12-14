@@ -68,6 +68,13 @@ Place these rules in the repository's existing agent-instruction convention:
 - Check links and TOCs before finishing. Run implementation tests when warranted
   by code changes, not merely for prose edits.
 
+### Merging agent and experiment logbooks
+
+1. Compare both versions with their common ancestor, even when Git merges cleanly. Keep every distinct task and experiment. Combine duplicate accounts of the same event, retaining evidence from both sides and dating later corrections.
+2. Resolve ID collisions separately in each logbook. Preserve the ID and anchor already on the target branch. Give the other distinct entry the next unused number above the highest ID on either side. Update its heading, anchor, and references across both logbooks and supporting files. Check which entry each reference means before changing it.
+3. Sort complete entries newest first by the time of the work or experiment. Compare heading timestamps in UTC and preserve their original offsets. Use descending numeric ID only to break exact ties. Keep backfills in their historical position and record the backfill date in the body. Merge and commit times never determine placement.
+4. Rebuild each table of contents in entry order. Verify that timestamps descend, each entry appears exactly once, and links and plots still point to the intended records.
+
 ## Experiment logbook template
 
 Replace placeholders with evidence-backed values. Duplicate the entry structure
