@@ -84,8 +84,31 @@ alias smr='squeue -u "$USER"'
 alias smc='watch -n 1 squeue -u "$USER"'
 alias sme='squeue --start --me'
 
-# Keep gh available for the GitHub CLI on machines without TACC's idev.
-if command -v idev >/dev/null 2>&1; then
+# Lonestar6 uses different queues and keeps projects in documents.
+if [[ ${TACC_SYSTEM:-} == ls6 || ${SLURM_CLUSTER_NAME:-} == lonestar6 ||
+      ${HOSTNAME:-${HOST:-}} == *.ls6.tacc.utexas.edu ]]; then
+  export CODE="${CODE:-$HOME/documents}"
+  if [[ -n ${STOCKYARD:-} ]]; then
+    export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$STOCKYARD/ls6/cache}"
+    export HF_HOME="${HF_HOME:-$STOCKYARD/cache/huggingface}"
+  fi
+  if [[ -n ${SCRATCH:-} ]]; then
+    export WANDB_DIR="${WANDB_DIR:-$SCRATCH/wandb}"
+  fi
+
+  alias cs='cds'
+  alias cw='cdw'
+  alias cdd='cd "$HOME/documents"'
+  alias disi='du -sh'
+  alias egpu='echo "$CUDA_VISIBLE_DEVICES"'
+  alias vb='vim ~/.bashrc'
+  alias sb='source ~/.bashrc'
+  if command -v idev >/dev/null 2>&1; then
+    alias gpu='idev -N 1 -n 1 -p gpu-a100-dev -t 00:30:00'
+    alias a100s='idev -N 1 -p gpu-a100-small -t 48:00:00'
+    alias a100f='idev -N 1 -p gpu-a100 -t 48:00:00'
+  fi
+elif command -v idev >/dev/null 2>&1; then
   alias gpu='idev -N 1 -n 1 -p gh-dev -t 00:30:00'
   alias gh='idev -N 1 -n 40 -p gh -t 48:00:00 -E'
   alias gh2='idev -N 1 -n 40 -p gh -t 2:00:00 -E'

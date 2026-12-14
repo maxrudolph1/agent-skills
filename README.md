@@ -34,9 +34,10 @@ For the colored prompt and aliases, add this line near the end of `~/.bashrc` or
 source "$HOME/documents/agent-skills/shell/terminal.sh"
 ```
 
-Run the same line to try it in your current shell. You can also copy [terminal.sh](shell/terminal.sh) on its own. The file skips noninteractive shells. It shows the host, current directory and prompt symbol, with special labels for Horizon nodes. It leaves your modules and cache paths alone.
+Run the same line to try it in your current shell. You can also copy [terminal.sh](shell/terminal.sh) on its own. The file skips noninteractive shells. It shows the host, current directory and prompt symbol, with special labels for Horizon nodes. It leaves modules alone. On Lonestar6 it defaults unset cache and logging paths to the TACC layout described below.
 
 - `cdc` uses `$CODE`, then `$STOCKYARD/code`, then `~/code`. Set `CODE="$HOME/documents"` before sourcing if that's where you keep projects. `cds` and `cdw` use `$SCRATCH` and `$WORK`.
 - `cs`, `cdd`, `smr` and `smc` use the current username. `tdev` expects your own `~/dev_session.sh`.
-- The nine `idev` shortcuts load only where `idev` is available. Check the partition names on that cluster. There, `gh` requests a GPU session. Use `command gh` for the GitHub CLI.
+- On Lonestar6, `cdc` defaults to `~/documents`, `cdd` opens that directory, and `cs` and `cw` mirror `cds` and `cdw`. The defaults for `XDG_CACHE_HOME`, `HF_HOME` and `WANDB_DIR` are `$STOCKYARD/ls6/cache`, `$STOCKYARD/cache/huggingface` and `$SCRATCH/wandb`. With `idev`, use `gpu` for A100 development, `a100s` for the small queue or `a100f` for a full node.
+- On other systems the nine `idev` shortcuts load only where `idev` is available. Check the partition names on that cluster. There, `gh` requests a GPU session. Use `command gh` for the GitHub CLI.
 - `cdsp` runs Claude with permission checks disabled. Use it only in an isolated environment you trust.

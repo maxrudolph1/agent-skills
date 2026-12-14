@@ -1,6 +1,6 @@
 ---
 name: tacc-clusters
-description: Work on the TACC clusters this user runs on — Vista, Stampede3 and Horizon (hostnames *.vista/stampede3/horizon.tacc.utexas.edu, login*, c6xx-*, i6xx-*). Use when choosing where to store files ($HOME, $WORK, $SCRATCH quotas), writing or submitting sbatch jobs, picking a partition or queue, minimizing queue wait, or when sbatch "succeeds" from an idev/compute node but no job appears.
+description: Work on the TACC clusters this user runs on — Vista, Stampede3 and Horizon (hostnames *.vista/stampede3/horizon.tacc.utexas.edu, login*, c6xx-*, i6xx-*). Use for shared TACC terminal preferences (including Lonestar6 / ls6), choosing where to store files ($HOME, $WORK, $SCRATCH quotas), writing or submitting sbatch jobs, picking a partition or queue, minimizing queue wait, or when sbatch "succeeds" from an idev/compute node but no job appears.
 ---
 
 # TACC clusters (Vista, Stampede3, Horizon)
@@ -15,6 +15,10 @@ Slurm, `idev`, login nodes that need MFA) but **each has its own partitions, lim
 | **Vista** | Checked on 2026-11-28 | [references/vista.md](references/vista.md): quotas, `gh`/`gh-dev`/`gg`/`gb` partitions, sbatch template, fast-start rules |
 | **Stampede3** | **Not checked yet** | The user has a `stampede3/` directory under the shared `$STOCKYARD`. TACC's public docs list x86 CPU queues (`skx`, `icx`, `spr`) and GPU queues (`h100`, `pvc`). Verify them before using them. |
 | **Horizon** | **Not checked yet; no agent has worked on it** | Its queues differ from Vista's. Find out everything below before submitting. |
+
+## Terminal preferences
+
+Keep Bash and Zsh preferences in [shell/terminal.sh](../shell/terminal.sh). Source it near the end of each interactive startup file as shown in the [setup instructions](../README.md#optional-terminal-settings). Keep cluster-specific paths and queue shortcuts scoped to their system. Lonestar6 uses the Vista prompt layout and its own A100 queues.
 
 ## 1. Which cluster and which kind of node are you on?
 
