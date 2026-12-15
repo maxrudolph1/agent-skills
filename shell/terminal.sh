@@ -30,6 +30,8 @@ _agent_skills_prompt() {
     else
       label="horizon[${node_type}:$label]"
     fi
+  elif [[ $system == ls6 || $system == lonestar6 || $server == *.ls6.tacc.utexas.edu ]]; then
+    label="ls6[$label]"
   fi
 
   if [[ -n ${ZSH_VERSION:-} ]]; then
@@ -104,9 +106,10 @@ if [[ ${TACC_SYSTEM:-} == ls6 || ${SLURM_CLUSTER_NAME:-} == lonestar6 ||
   alias vb='vim ~/.bashrc'
   alias sb='source ~/.bashrc'
   if command -v idev >/dev/null 2>&1; then
-    alias gpu='idev -N 1 -n 1 -p gpu-a100-dev -t 00:30:00'
+    alias dev='idev -N 1 -n 1 -p gpu-a100-dev -t 2:00:00'
     alias a100s='idev -N 1 -p gpu-a100-small -t 48:00:00'
     alias a100f='idev -N 1 -p gpu-a100 -t 48:00:00'
+    alias normal='idev -N 1 -p normal -t 48:00:00'
   fi
 elif command -v idev >/dev/null 2>&1; then
   alias gpu='idev -N 1 -n 1 -p gh-dev -t 00:30:00'
