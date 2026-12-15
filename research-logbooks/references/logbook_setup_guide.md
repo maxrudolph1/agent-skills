@@ -55,6 +55,14 @@ Place these rules in the repository's existing agent-instruction convention:
   provide details. Headings contain date, time, numeric UTC offset, ID, and title.
 - Distinguish completed, running, failed, interrupted, and planned work. Report
   evidence, configurations, commands, limitations, and outcomes truthfully.
+- End each agent entry with a handoff that works without the chat history.
+  Record the last verified step, blockers or pending decisions, and the first
+  concrete next action, or state that the task is complete. Include relevant
+  working directories, branches or commits, uncommitted changes, job IDs,
+  checkpoint paths, and exact commands to check progress or resume.
+- When resuming, read the latest relevant entries in both logs and any later
+  corrections. Check the working tree, job status, and saved outputs against
+  the handoff before repeating work or submitting another run.
 - Preserve history. Add dated corrections or status updates instead of silently
   rewriting prior findings. Avoid duplicate entries; link related records.
 - Embed at least one representative plot directly in each experiment entry
@@ -115,7 +123,8 @@ Explain the figure and link raw data, including failures. If no figure exists,
 
 **Artifacts and reproduction:** Relative links and the actual invocation or script.
 
-**Related task:** [A001](agent_logbook.md#a001).
+**Related task:** [A001](agent_logbook.md#a001). Follow the latest related
+agent entry for the current handoff.
 ```
 
 ## Agent logbook template
@@ -143,7 +152,9 @@ One sentence describing the task and outcome or current status.
 
 **Validation:** Commands/checks actually performed, results, and verification limits.
 
-**Unresolved work:** Remaining issues or next steps when applicable.
-
 **Related experiment:** [E001](experiment_logbook.md#e001), if applicable.
+
+**Handoff:** Last verified step, relevant repository or run state, and blockers.
+Give the next action with the exact command and working directory when applicable,
+or state that the task is complete.
 ```

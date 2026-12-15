@@ -1,6 +1,6 @@
 ---
 name: research-logbooks
-description: Set up, merge, or update a research repository's experiment and agent logbooks. Use when asked to update logbooks, explicitly log a study as an experiment, or document substantive agent progress in the two logs.
+description: Set up, merge, or update a research repository's experiment and agent logbooks. Use when asked to resume research from the logs, update logbooks, explicitly log a study as an experiment, or document substantive agent progress.
 ---
 
 # Research logbooks
@@ -14,6 +14,12 @@ For “update log books,” use the conversation, repository changes, and saved 
 Keep entries and their tables of contents newest first. Use independent permanent IDs (`E001` and `A001`), stable anchors, and timestamps with numeric UTC offsets. Begin each entry with a one-sentence summary and cross-link related records. Check the links, images, and table of contents after editing.
 
 Embed at least one representative plot directly in each experiment entry when plots are available. Use a relative Markdown image link, meaningful alt text, and a sentence explaining what the plot shows. If no plot is available, say so. When the methods, analysis, additional plots, or result tables need more room, put them in a separate Markdown file under `docs/` and link it from the entry. Keep the representative plot and concise finding in the logbook itself.
+
+## Handing off and resuming work
+
+Write each agent entry so another agent can continue without the chat history. End with the last verified step, any blockers or pending decisions, and the first concrete action to take next, or state that the task is complete. Include the working directory, branch or commit, uncommitted changes, job IDs, checkpoint paths, and exact check or resume command where relevant. Link related experiment entries so the next agent can trace the evidence behind decisions.
+
+When resuming, read the latest relevant entries in both logs and any later corrections. Verify the working tree, job status, and saved outputs against the handoff before continuing so you avoid repeating completed work or launching duplicate runs.
 
 ## Merging agent and experiment logbooks
 
